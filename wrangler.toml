@@ -1,0 +1,12 @@
+name = "freebuff-pages-proxy"
+compatibility_date = "2026-04-17"
+pages_build_output_dir = "./public"
+
+[[d1_databases]]
+binding = "DB"
+database_name = "replace-me"
+database_id = "replace-me"
+
+[vars]
+FREEBUFF_API_BASE = "www.codebuff.com"
+FREEBUFF_DEFAULT_MODEL = "minimax/minimax-m2.7"

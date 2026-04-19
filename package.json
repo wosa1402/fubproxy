@@ -1,0 +1,15 @@
+{
+  "name": "freebuff-pages-proxy",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "wrangler pages dev .",
+    "deploy": "wrangler pages deploy ."
+  },
+  "devDependencies": {
+    "@cloudflare/workers-types": "^4.20260410.0",
+    "typescript": "^5.8.3",
+    "wrangler": "^4.11.1"
+  }
+}

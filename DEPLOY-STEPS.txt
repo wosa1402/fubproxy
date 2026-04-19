@@ -1,0 +1,75 @@
+Freebuff Pages Proxy 部署步骤
+
+先自己定一个 Pages 项目名，例如：
+my-freebuff-proxy
+
+后面所有命令里出现的 PROJECT_NAME，都替换成你自己的项目名。
+
+1. 解压源码包并进入项目根目录
+目录内必须直接看到：
+- functions/
+- migrations/
+- package.json
+- wrangler.toml
+
+2. 安装依赖
+npm install
+
+3. 登录 Cloudflare
+npx wrangler login
+
+4. 创建 D1 数据库
+npx wrangler d1 create PROJECT_NAME-db
+说明：
+- 把 PROJECT_NAME 替换成你自己的项目名
+
+5. 修改 wrangler.toml
+把上一步输出里的这两行真实值填进去，替换：
+- database_name = "replace-me"
+- database_id = "replace-me"
+
+6. 初始化数据库
+npx wrangler d1 execute DB --remote --file migrations/bootstrap.sql
+
+7. 先创建并部署 Pages 项目，提示项目不存在按提示新建
+npx wrangler pages deploy . --project-name PROJECT_NAME
+说明：
+- 把 PROJECT_NAME 替换成你自己的项目名
+
+8. 设置管理员密码
+npx wrangler pages secret put ADMIN_PASSWORD --project-name PROJECT_NAME
+说明：
+- 把 PROJECT_NAME 替换成你自己的项目名
+- 执行后终端会提示你输入密码值，不是把密码直接写在命令后面
+
+9. 设置会话密钥
+npx wrangler pages secret put ADMIN_SESSION_SECRET --project-name PROJECT_NAME
+说明：
+- 把 PROJECT_NAME 替换成你自己的项目名
+- 执行后终端会提示你输入值
+- ADMIN_SESSION_SECRET 请设置为随机长字符串
+- 不要和 ADMIN_PASSWORD 一样
+
+10. 再部署一次，让新 secret 生效
+npx wrangler pages deploy . --project-name PROJECT_NAME
+说明：
+- 把 PROJECT_NAME 替换成你自己的项目名
+
+11. 打开站点
+
+- 如果 Cloudflare 发现你的项目名和别人重复，最终站点地址可能会自动带后缀
+- 例如你想用 my-freebuff-proxy，但最后可能被分配成别的 pages.dev 地址
+- 请到 Cloudflare Pages 项目详情页里查看实际分配到的默认域名
+
+12. 登录管理台
+使用刚才设置的 ADMIN_PASSWORD
+
+13. 添加自己的 Freebuff token
+登录后进入“上游 Tokens”页面手动添加
+
+14.创建api key在其他程序调用
+
+注意：
+- 不要用 Cloudflare Pages 网页上传文件夹部署
+- 不要设置 FREEBUFF_TOKENS
+- 先确认 /health 能打开再绑定自定义域
